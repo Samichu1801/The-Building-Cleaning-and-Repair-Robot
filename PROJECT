@@ -1,0 +1,46 @@
+def main():
+    """
+    Programa Principal: Karel avanza por todo el mapa buscando 
+    edificios que limpiar y reparar hasta chocar con la pared final.
+    """
+    while front_is_clear():
+        # Si encuentra la base de un edificio (simulado aquí por una casilla inicial), lo procesa
+        if beepers_present():
+            procesar_edificio()
+        move()
+        
+    # No olvides procesar la última casilla del mapa
+    if beepers_present():
+        procesar_edificio()
+
+def procesar_edificio():
+    """Descomposición: Limpia la base, sube reparando, y vuelve a bajar."""
+    limpiar_linea_base()
+    subir_y_reparar_techo()
+    regresar_al_suelo()
+
+def limpiar_linea_base():
+    """Recoge todos los beepers (basura) acumulados en la esquina actual."""
+    while beepers_present():
+        pick_beeper()
+
+def subir_y_reparar_techo():
+    """Sube verticalmente mientras haya camino y coloca un beeper en la cima."""
+    turn_left() # Mira hacia arriba
+    while front_is_clear():
+        move()
+    # Una vez en el techo, repara colocando un beeper si falta
+    if not beepers_present():
+        put_beeper()
+
+def regresar_al_suelo():
+    """Da la vuelta, baja hasta el suelo y se reorienta al Este."""
+    turn_around()
+    while front_is_clear():
+        move()
+    turn_left() # Vuelve a mirar al Este listo para continuar el viaje
+
+def turn_around():
+    """Gira 180 grados."""
+    turn_left()
+    turn_left()
